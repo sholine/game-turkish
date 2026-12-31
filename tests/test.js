@@ -53,7 +53,7 @@ for (let n = 2; n <= 10; n++) { let coups = 0, pts = 0, max = 0, bloque = 0; con
   let vus = 0, donnes = 0;
   for (let i = 0; i < 100000; i++) {
     const v = p.api('etat', id).vue, w = p.api('etat', id2).vue;
-    if (v.phase === 'fin') { donnes++; assert.equal(v.donne, 2); break; }
+    if (v.phase === 'fin') { donnes++; assert.equal(v.donne, 2); assert.equal(v.hist.length, 2); assert.deepEqual(v.hist[1], v.joueurs.map(j => j.total)); assert(v.hist[1].every((t, i) => t >= v.hist[0][i])); break; }
     if (v.phase === 'bilan') { donnes++; p.api('suite', { ...id, donne: v.donne }); assert.equal(p.api('suite', { ...id2, donne: v.donne }).vue.donne, 2); continue; }
     const s = JSON.stringify(v), g = JSON.parse(m[id.code]); assert(!s.includes('jeton') && !s.includes('connu')); assert(v.joueurs.every(j => j.cach.every(x => typeof x === 'boolean'))); vus++;
     if (g.d.tour < 2) { const q = [id, id2][g.d.tour]; assert(p.api('jouer', { ...[id2, id][g.d.tour], m: { t: 'c', p: 0 } }).err); assert(!p.api('jouer', { ...q, m: R.choisir(g.d, g.d.tour) }).err); }

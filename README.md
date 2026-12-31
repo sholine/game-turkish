@@ -5,6 +5,7 @@ Jeu de cartes inspiré du Turkish, en ligne, de 2 à 10 joueurs. Chacun joue sur
 - Une partie se rejoint avec un lien ou un code à 4 lettres.
 - L'ordinateur prend les places libres, au niveau normal ou difficile.
 - La partie s'arrête après un nombre de donnes (4 par défaut) ou dès qu'un joueur atteint un score.
+- Les scores se lisent en tableau ou en courbes, donne après donne.
 - Un joueur déconnecté retrouve sa place avec le même code et le même prénom.
 
 Les règles complètes sont dans [REGLES.md](REGLES.md).

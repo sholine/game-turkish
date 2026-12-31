@@ -35,7 +35,7 @@ const creerParties = (R, { lire, ecrire, codes, supprimer, uuid, rythme = 1300 }
       joueurs: g.sieges.map((s, i) => ({ nom: s.nom, bot: !!s.bot, hote: s.jeton === g.hote, total: g.total ? g.total[i] : 0,
         cartes: x ? x.main[i].length : 0, vis: x ? x.vis[i] : [], cach: x ? x.cach[i].map(c => c !== null) : [] })),
       main: x ? x.main[moi] : [], deb: x ? x.deb[moi] : false, pli: x ? x.pli : [], tour: x ? x.tour : 0, sens: x ? x.sens : 1,
-      evt: g.evt, points: g.points, gagnant: x ? x.fin : null
+      evt: g.evt, points: g.points, hist: g.phase === 'salon' ? [] : g.hist || [], gagnant: x ? x.fin : null
     } };
   }
 
@@ -54,6 +54,7 @@ const creerParties = (R, { lire, ecrire, codes, supprimer, uuid, rythme = 1300 }
     if (g.d.fin === null) return;
     g.points = g.sieges.map((_, i) => i === g.d.fin ? 0 : R.points(g.d, i));
     g.total = g.total.map((t, i) => t + g.points[i]);
+    if (g.hist) g.hist.push(g.total);   /* totaux après chaque donne ; absent des parties commencées avant la version 1.1 */
     g.phase = (g.mode === 'score' ? Math.max(...g.total) >= g.score : g.donne >= g.donnes) ? 'fin' : 'bilan';
   }
 
@@ -115,7 +116,7 @@ const creerParties = (R, { lire, ecrire, codes, supprimer, uuid, rythme = 1300 }
       if (!hote || g.phase !== 'salon') refus('Seul le créateur peut lancer la partie.');
       const pris = g.sieges.map(s => s.nom.toLowerCase()), noms = BOTS.filter(b => !pris.includes(b.toLowerCase()));
       while (g.sieges.length < g.n) g.sieges.push({ nom: noms.shift() || 'Robot ' + g.sieges.length, bot: true });
-      g.couleurs = R.tirerCouleurs(g.n); g.total = g.sieges.map(() => 0); g.donne = 0;
+      g.couleurs = R.tirerCouleurs(g.n); g.total = g.sieges.map(() => 0); g.hist = []; g.donne = 0;
       g.donneur = Math.floor(Math.random() * g.n);
       donner(g);
     } else if (action === 'jouer') {
@@ -132,7 +133,7 @@ const creerParties = (R, { lire, ecrire, codes, supprimer, uuid, rythme = 1300 }
       s.bot = true;
     } else if (action === 'revanche') {
       if (!hote || g.phase !== 'fin') refus('Seul le créateur peut relancer.');
-      g.phase = 'salon'; g.sieges = g.sieges.filter(s => s.jeton && !s.bot); g.d = null; g.total = null; g.evt = null; g.points = null;
+      g.phase = 'salon'; g.sieges = g.sieges.filter(s => s.jeton && !s.bot); g.d = null; g.total = null; g.hist = null; g.evt = null; g.points = null;
     } else if (action === 'quitter') {
       if (g.phase === 'salon') g.sieges.splice(moi, 1); else g.sieges[moi].bot = true;
       if (hote) { const h = g.sieges.find(s => s.jeton && !s.bot); if (h) g.hote = h.jeton; }

@@ -41,6 +41,10 @@ label,.lib{display:block;margin-bottom:6px}
 .carte.dix{background:var(--cobalt);color:var(--email);border-color:#8fb0e8}
 .carte.dix.r svg{color:#ff8467}
 .carte .tour{left:8%;right:auto;bottom:7%;width:34%;height:26%;color:var(--cobalt)}
+.carte.tete{color:var(--cobalt)}.carte.tete.r{color:#c22e12}
+.carte.tete .fig{left:0;top:0;right:auto;bottom:auto;width:101%;height:calc(100% + 2px)}
+.carte.tete i{font-size:calc(var(--w)*.4);left:6%;top:3%}
+.carte.tete .en{left:7%;top:31%;right:auto;bottom:auto;width:22%;height:16%}
 .dos{background:var(--carreau) center/calc(var(--w)*.5);border:calc(var(--w)*.05) solid var(--email);box-shadow:0 0 0 1px #7fa3ab}
 .trou{background:none;border:1.5px dashed #4f9da2}
 
@@ -109,6 +113,10 @@ dialog::backdrop{background:#031f25b8}
 dialog ul{padding-left:20px;margin:12px 0;display:grid;gap:8px}
 table{border-collapse:collapse;width:100%;margin:14px 0}th{font-weight:500;color:var(--pale);text-align:right;padding:4px 0}
 th:first-child,td:first-child{text-align:left}td{text-align:right;padding:7px 0;border-top:1px solid #2f7f87;font-size:20px}tr.moi td{font-weight:800}
+#sOnglets{margin-top:14px}#sOnglets button{min-height:40px;padding:4px}
+#sCourbes{margin:12px 0}#courbes{display:block;width:100%;touch-action:pan-y;cursor:pointer}#cDetail{min-height:48px;margin-top:6px}
+#courbes text{font:500 14px "Alegreya Sans",sans-serif;fill:var(--pale)}#courbes text.fort{font-weight:800;fill:var(--email)}
+#courbes path{fill:none;stroke-linejoin:round;stroke-linecap:round}
 #toast{position:fixed;left:16px;right:16px;bottom:210px;margin:auto;width:fit-content;max-width:400px;background:var(--email);color:var(--encre);padding:11px 16px;border-radius:10px;text-align:center;font-weight:800;z-index:9;box-shadow:0 4px 20px #0008}
 @media (hover:hover){button:not(:disabled):hover,a.bouton:hover{filter:brightness(1.12)}}
 
@@ -137,6 +145,60 @@ th:first-child,td:first-child{text-align:left}td{text-align:right;padding:7px 0;
   <symbol id="c1" viewBox="0 0 24 24"><path d="M12 22C8 17 1.500 13 1.500 7.500A5.500 5.500 0 0 1 12 5a5.500 5.500 0 0 1 10.500 2.500C22.500 13 16 17 12 22z"/></symbol>
   <symbol id="c2" viewBox="0 0 24 24"><path d="M12 1l8.500 11L12 23 3.500 12z"/></symbol>
   <symbol id="c3" viewBox="0 0 24 24"><path d="M12 1.500a5 5 0 0 0-4.300 7.600A5 5 0 1 0 10.700 17L9 23h6l-1.700-6a5 5 0 1 0 3-7.900A5 5 0 0 0 12 1.500z"/></symbol>
+  <!-- Figures : dessins originaux, currentColor prend le rouge ou le bleu de la carte -->
+<symbol id="f14" viewBox="0 0 100 146">
+  <path fill="#f0b429" d="M20 88h6v58h-6z"/><circle cx="23" cy="83" r="8" fill="#f0b429"/><path fill="#d23c1c" d="M23 78l5 5-5 5-5-5z"/>
+  <path fill="currentColor" d="M8 146c0-24 14-40 36-44h34c14 3 22 10 22 20v24z"/>
+  <path fill="#0f94a0" d="M52 112h18l6 34H46z"/>
+  <path fill="#f7fcfb" stroke="#13204b" stroke-width="1.500" d="M36 100c8 14 42 14 50 0l8 8c-10 20-56 20-66 0z"/>
+  <path fill="#13204b" d="M36 109l3 5h-5zM46 115l3 5h-5zM76 115l3 5h-5zM86 109l3 5h-5z"/>
+  <path fill="#13204b" d="M36 48h50v30c0 6-3 9-6 9H42c-3 0-6-3-6-9z"/>
+  <path fill="#f3c9a2" d="M42 46h38v26c0 14-38 14-38 0z"/>
+  <path fill="#13204b" d="M41 66c4-2 14-4 20 0 6-4 16-2 20 0 3 18-8 38-20 46-12-8-23-28-20-46z"/>
+  <path fill="#d23c1c" d="M55 75h12c-2 5-10 5-12 0z"/>
+  <path fill="#13204b" d="M46 51h10v3H46zM66 51h10v3H66z"/><circle cx="51" cy="58" r="2.400" fill="#13204b"/><circle cx="71" cy="58" r="2.400" fill="#13204b"/>
+  <path fill="#dfa578" d="M61 55l4 11h-8z"/>
+  <path fill="#f0b429" d="M38 46l1-23 10 9 12-18 12 18 10-9 1 23z"/><path fill="#d23c1c" d="M61 28l5 7-5 7-5-7z"/><path fill="#0f94a0" d="M44 34l3 5-3 5-3-5zM78 34l3 5-3 5-3-5z"/>
+  <circle cx="39" cy="22" r="3" fill="#f0b429"/><circle cx="61" cy="13" r="3.500" fill="#f0b429"/><circle cx="83" cy="22" r="3" fill="#f0b429"/>
+</symbol>
+<symbol id="f13" viewBox="0 0 100 146">
+  <path fill="#b4521b" d="M61 24c20 0 29 14 28 34-1 16 8 26 5 48H28c-3-22 6-32 5-48-1-20 8-34 28-34z"/>
+  <path fill="#f3c9a2" d="M53 76h16v26H53z"/>
+  <path fill="currentColor" d="M12 146c0-26 12-38 38-46 2 12 20 12 22 0 20 5 28 14 28 28v18z"/>
+  <path fill="#f3c9a2" d="M46 100c4 16 26 16 30 0l-7-3H53z"/>
+  <path fill="none" stroke="#f0b429" stroke-width="4" d="M44 101c5 19 29 19 34 0"/><path fill="#0f94a0" d="M61 113l6 8-6 9-6-9z"/>
+  <path fill="#f3c9a2" d="M43 46c0-10 36-10 36 0v18c0 12-10 21-18 21s-18-9-18-21z"/>
+  <path fill="#b4521b" d="M42 56c0-12 6-14 19-20 13 6 19 8 19 20 4-22-6-30-19-30s-23 8-19 30z"/>
+  <path fill="none" stroke="#13204b" stroke-width="2.200" stroke-linecap="round" d="M47 53c2-2 6-2 8 0M67 53c2-2 6-2 8 0"/><circle cx="51" cy="59" r="2.500" fill="#13204b"/><circle cx="71" cy="59" r="2.500" fill="#13204b"/>
+  <path fill="#dfa578" d="M61 58l3 9h-6z"/><path fill="#d23c1c" d="M54 73c3-3 5-2 7-1 2-1 4-2 7 1-3 6-11 6-14 0z"/>
+  <path fill="#0f94a0" d="M38 36c10-12 36-12 46 0l-4 5c-9-9-29-9-38 0z"/><path fill="#f0b429" d="M61 12l7 10-7 9-7-9z"/><circle cx="45" cy="26" r="3.500" fill="#f0b429"/><circle cx="77" cy="26" r="3.500" fill="#f0b429"/>
+  <path fill="none" stroke="#0a5f6b" stroke-width="3.500" d="M21 94c0 18 2 32 7 48"/><path fill="#0f94a0" d="M23 122c-12-2-16-10-16-20 10 3 15 9 16 20z"/>
+  <path fill="#d23c1c" stroke="#f7fcfb" stroke-width="1.500" d="M21 98c-11-3-13-14-9-26l6 8 3-11 4 11 6-8c4 12 1 23-10 26z"/>
+  <path fill="#f3c9a2" d="M18 125c8-5 16-2 16 5s-9 9-15 5z"/>
+</symbol>
+<symbol id="f12" viewBox="0 0 100 146">
+  <path fill="currentColor" d="M66 48c22 4 32 22 34 50v30H62z"/>
+  <path fill="#f0b429" d="M58 58c4-6 20-6 24 0l5 46H54z"/><path fill="#13204b" d="M55 94h31l1 7H54z"/>
+  <path fill="#f3c9a2" d="M58 34h22v14c0 8-6 12-11 12s-11-4-11-12z"/>
+  <path fill="#13204b" d="M58 41h6v2.500h-6zM69 41h6v2.500h-6z"/><circle cx="61.500" cy="46" r="1.700" fill="#13204b"/><circle cx="71.500" cy="46" r="1.700" fill="#13204b"/><path fill="#13204b" d="M61 52c4-2 6-2 10 0l-5 2z"/>
+  <path fill="currentColor" d="M54 38c-1-18 8-24 16-24 9 0 15 8 15 24z"/><path fill="#f0b429" d="M53 33h33v6H53z"/><path fill="#d23c1c" d="M70 15c2-12 14-13 24-8-4 2-4 4-3 7-7-3-13 0-17 4z"/>
+  <path fill="#0f94a0" d="M100 146V112c-8-10-24-14-36-24-8-7-12-18-24-24l-1-9-8 8c-10 5-14 15-20 25l-7 12c-3 6 3 12 9 10l9-4c6 1 11 0 15-3 1 14-7 24-7 43z"/>
+  <path fill="#13204b" d="M40 60c16 3 24 12 30 24 8 8 24 14 30 24v14c-10-9-24-12-33-20-8-8-9-22-27-34z"/>
+  <circle cx="29" cy="79" r="3" fill="#13204b"/><circle cx="10" cy="102" r="1.800" fill="#13204b"/>
+  <path fill="none" stroke="#d23c1c" stroke-width="3.500" d="M20 78l3 29M23 95c18 4 34 4 48 2M31 66l8 38"/><circle cx="23" cy="95" r="3.500" fill="#f0b429"/>
+  <path fill="#f3c9a2" d="M66 91c6-3 12 0 12 5s-8 7-13 4z"/><path fill="none" stroke="#f0b429" stroke-width="9" stroke-linecap="round" d="M82 70c4 10 3 18-3 25"/>
+  <path fill="#d23c1c" d="M44 122c12 8 34 10 56 6v7c-22 4-46 2-59-5z"/><g fill="#f0b429"><circle cx="54" cy="131" r="3"/><circle cx="70" cy="134" r="3"/><circle cx="86" cy="134" r="3"/></g>
+</symbol>
+<symbol id="f11" viewBox="0 0 100 146">
+  <path fill="#7a3a1a" d="M38 44h46c5 14 4 28 2 42H36c-3-14-3-28 2-42z"/>
+  <path fill="currentColor" d="M12 146c0-26 14-40 38-44h22c18 3 28 14 28 30v14z"/><path fill="#f0b429" d="M55 106h12v40H55z"/><g fill="#13204b"><circle cx="61" cy="121" r="2.600"/><circle cx="61" cy="132" r="2.600"/><circle cx="61" cy="143" r="2.600"/></g>
+  <path fill="#0f94a0" d="M12 146c0-20 8-32 22-39l6 39zM100 146v-14c0-11-5-19-13-24l-6 38z"/>
+  <path fill="#f3c9a2" d="M44 46h34v22c0 12-9 20-17 20s-17-8-17-20z"/>
+  <path fill="#f7fcfb" stroke="#13204b" stroke-width="1.500" stroke-linejoin="round" d="M32 96l8-9 7 5 7-6 7 5 7-5 7 6 7-5 8 9-7 11-8-4-7 6-7-5-7 5-7-6-8 4z"/>
+  <path fill="#13204b" d="M48 54h9v2.500h-9zM66 54h9v2.500h-9z"/><circle cx="52.500" cy="60" r="2.400" fill="#13204b"/><circle cx="70.500" cy="60" r="2.400" fill="#13204b"/><path fill="#dfa578" d="M61 58l4 10h-7z"/><path fill="none" stroke="#d23c1c" stroke-width="2.600" stroke-linecap="round" d="M55 75c4 4 9 4 13-1"/>
+  <path fill="currentColor" d="M32 45c-4-16 12-26 30-26 14 0 23 8 23 20-14-4-36-2-53 6z"/><path fill="#f0b429" d="M33 41c16-7 42-7 56-1l-1 8c-14-6-38-6-54 1z"/>
+  <path fill="#d23c1c" stroke="#f7fcfb" stroke-width="1.200" d="M80 40C76 24 82 8 99 3c-1 5 0 8 1 11-3 2-4 5-4 9-5 3-9 9-10 18z"/><circle cx="82" cy="40" r="4.500" fill="#0f94a0"/>
+</symbol>
   <symbol id="tour" viewBox="0 0 24 24"><path d="M3 8h13V3.500L23 10l-7 6.500V12H3zM21 16H9v-3l-6 5 6 5v-3h12z"/></symbol>
 </svg>
 
@@ -192,7 +254,8 @@ th:first-child,td:first-child{text-align:left}td{text-align:right;padding:7px 0;
   </ul>
   <button data-fermer class="fort" style="width:100%">Fermer</button></dialog>
 
-<dialog id="scores"><h2 id="sTitre"></h2><p id="sTexte" style="margin-top:8px"></p><table id="sTable"></table>
+<dialog id="scores"><h2 id="sTitre"></h2><p id="sTexte" style="margin-top:8px"></p><div class="duo" id="sOnglets"><button data-onglet="table">Tableau</button><button data-onglet="courbes">Évolution</button></div>
+  <table id="sTable"></table><div id="sCourbes"><svg id="courbes" role="img"></svg><p id="cDetail" class="doux" aria-live="polite"></p></div>
   <div class="pile-v"><button id="bSuite" class="fort">Donne suivante</button><button id="bRevanche" class="fort">Nouvelle partie, mêmes joueurs</button><p id="sAttente" class="doux">Le créateur peut relancer une partie.</p><button data-fermer id="bFermer">Fermer</button><button data-quitter id="bQuitterFin">Quitter</button></div></dialog>
 <div id="toast" role="status" hidden></div>
 
@@ -383,7 +446,7 @@ const creerParties = (R, { lire, ecrire, codes, supprimer, uuid, rythme = 1300 }
       joueurs: g.sieges.map((s, i) => ({ nom: s.nom, bot: !!s.bot, hote: s.jeton === g.hote, total: g.total ? g.total[i] : 0,
         cartes: x ? x.main[i].length : 0, vis: x ? x.vis[i] : [], cach: x ? x.cach[i].map(c => c !== null) : [] })),
       main: x ? x.main[moi] : [], deb: x ? x.deb[moi] : false, pli: x ? x.pli : [], tour: x ? x.tour : 0, sens: x ? x.sens : 1,
-      evt: g.evt, points: g.points, gagnant: x ? x.fin : null
+      evt: g.evt, points: g.points, hist: g.phase === 'salon' ? [] : g.hist || [], gagnant: x ? x.fin : null
     } };
   }
 
@@ -402,6 +465,7 @@ const creerParties = (R, { lire, ecrire, codes, supprimer, uuid, rythme = 1300 }
     if (g.d.fin === null) return;
     g.points = g.sieges.map((_, i) => i === g.d.fin ? 0 : R.points(g.d, i));
     g.total = g.total.map((t, i) => t + g.points[i]);
+    if (g.hist) g.hist.push(g.total);   /* totaux après chaque donne ; absent des parties commencées avant la version 1.1 */
     g.phase = (g.mode === 'score' ? Math.max(...g.total) >= g.score : g.donne >= g.donnes) ? 'fin' : 'bilan';
   }
 
@@ -463,7 +527,7 @@ const creerParties = (R, { lire, ecrire, codes, supprimer, uuid, rythme = 1300 }
       if (!hote || g.phase !== 'salon') refus('Seul le créateur peut lancer la partie.');
       const pris = g.sieges.map(s => s.nom.toLowerCase()), noms = BOTS.filter(b => !pris.includes(b.toLowerCase()));
       while (g.sieges.length < g.n) g.sieges.push({ nom: noms.shift() || 'Robot ' + g.sieges.length, bot: true });
-      g.couleurs = R.tirerCouleurs(g.n); g.total = g.sieges.map(() => 0); g.donne = 0;
+      g.couleurs = R.tirerCouleurs(g.n); g.total = g.sieges.map(() => 0); g.hist = []; g.donne = 0;
       g.donneur = Math.floor(Math.random() * g.n);
       donner(g);
     } else if (action === 'jouer') {
@@ -480,7 +544,7 @@ const creerParties = (R, { lire, ecrire, codes, supprimer, uuid, rythme = 1300 }
       s.bot = true;
     } else if (action === 'revanche') {
       if (!hote || g.phase !== 'fin') refus('Seul le créateur peut relancer.');
-      g.phase = 'salon'; g.sieges = g.sieges.filter(s => s.jeton && !s.bot); g.d = null; g.total = null; g.evt = null; g.points = null;
+      g.phase = 'salon'; g.sieges = g.sieges.filter(s => s.jeton && !s.bot); g.d = null; g.total = null; g.hist = null; g.evt = null; g.points = null;
     } else if (action === 'quitter') {
       if (g.phase === 'salon') g.sieges.splice(moi, 1); else g.sieges[moi].bot = true;
       if (hote) { const h = g.sieges.find(s => s.jeton && !s.bot); if (h) g.hote = h.jeton; }
@@ -614,7 +678,9 @@ const VAL = v => ({ 1: 'As', 11: 'V', 12: 'C', 13: 'D', 14: 'R' })[v] || v;
 const lire = id => nomV(R.valeur(id)) + ' de ' + ['pique', 'cœur', 'carreau', 'trèfle'][R.couleur(id)];
 function carte(id, cl, style) {
   const v = R.valeur(id), c = R.couleur(id);
-  return `<span class="carte ${c === 1 || c === 2 ? 'r' : ''} ${v === 10 ? 'dix' : ''} ${cl || ''}" ${style ? `style="${style}"` : ''} role="img" aria-label="${lire(id)}"><i>${VAL(v)}</i>${R.estSept(id) ? '<svg class="tour"><use href="#tour"/></svg>' : ''}<svg><use href="#c${c}"/></svg></span>`;
+  /* Trop petites pour un portrait, les cartes des adversaires (« mini ») gardent la lettre seule. */
+  const tete = v > 10 && !/mini/.test(cl || '');
+  return `<span class="carte ${c === 1 || c === 2 ? 'r' : ''} ${v === 10 ? 'dix' : ''} ${tete ? 'tete' : ''} ${cl || ''}" ${style ? `style="${style}"` : ''} role="img" aria-label="${lire(id)}">${tete ? `<svg class="fig"><use href="#f${v}"/></svg>` : ''}<i>${VAL(v)}</i>${R.estSept(id) ? '<svg class="tour"><use href="#tour"/></svg>' : ''}<svg class="en"><use href="#c${c}"/></svg></span>`;
 }
 function pli(plis, anim) {
   const der = plis[plis.length - 1], avant = plis.slice(0, -1).flatMap(p => p.ids).slice(-4);
@@ -644,7 +710,7 @@ function adversaires() {
   $('adv').innerHTML = ordre.map(s => {
     const j = aff.joueurs[s];
     return `<div class="jr ${aff.phase === 'jeu' && aff.tour === s ? 'actif' : ''}" id="j${s}"><div class="nom"><b>${esc(j.nom)}</b><span aria-label="${cartes(j.cartes)} en main">${j.cartes} en main</span></div><div class="trois">` +
-      [0, 1, 2].map(i => j.vis[i] !== null ? carte(j.vis[i]) : j.cach[i] ? '<span class="carte dos" role="img" aria-label="carte cachée"></span>' : '<span class="carte trou"></span>').join('') + '</div></div>';
+      [0, 1, 2].map(i => j.vis[i] !== null ? carte(j.vis[i], 'mini') : j.cach[i] ? '<span class="carte dos" role="img" aria-label="carte cachée"></span>' : '<span class="carte trou"></span>').join('') + '</div></div>';
   }).join('');
 }
 const monTour = () => aff && !anime && !busy && aff.phase === 'jeu' && aff.tour === aff.moi;
@@ -748,8 +814,54 @@ function scores() {
   $('sTexte').textContent = f && g.length > 1 ? 'Égalité entre ' + liste + '.' : f ? 'Le plus petit total l\'emporte.' : b ? 'Donne ' + v.donne + (v.mode === 'donnes' ? ' sur ' + v.donnes : ', jusqu\'à ' + v.score + ' points') : 'Totaux avant cette donne.';
   $('sTable').innerHTML = `<tr><th>Joueur</th>${v.points ? '<th>Cette donne</th>' : ''}<th>Total</th></tr>` + v.joueurs.map((j, s) => ({ j, s })).sort((x, y) => x.j.total - y.j.total).map(({ j, s }) => `<tr class="${s === v.moi ? 'moi' : ''}"><td>${esc(j.nom)}</td>${v.points ? `<td>${v.points[s] ? '+' + v.points[s] : 0}</td>` : ''}<td>${j.total}</td></tr>`).join('');
   $('bSuite').hidden = !b; $('bRevanche').hidden = !f || !v.hote; $('sAttente').hidden = !f || v.hote; $('bQuitterFin').hidden = !f; $('bFermer').textContent = f || b ? 'Voir la table' : 'Fermer';
+  suivie = null;
   if (!$('scores').open) $('scores').showModal();
+  courbes();
 }
+/* Évolution des totaux : ma courbe en jaune, celle que l'on touche en blanc, les autres en retrait, toutes nommées au bout. */
+let onglet = 'table', suivie = null, trace = null;
+function courbes() {
+  const v = aff, h = v.hist || [], n = h.length, voir = n > 0 && onglet === 'courbes';
+  $('sOnglets').hidden = !n; $('sTable').hidden = voir; $('sCourbes').hidden = !voir;
+  document.querySelectorAll('[data-onglet]').forEach(b => { const o = b.dataset.onglet === onglet; b.classList.toggle('pris', o); b.setAttribute('aria-pressed', o); });
+  if (!voir) return;
+  const L = $('sCourbes').clientWidth, H = 230, g = 34, d = Math.min(96, L * .29), haut = 10, bas = 24, tot = [v.joueurs.map(() => 0), ...h];
+  const max = Math.max(10, ...h.flat(), v.mode === 'score' ? v.score : 0), pas = [5, 10, 20, 25, 50, 100, 200, 250, 500, 1000].find(p => max / p <= 4.5) || 2000, top = Math.ceil(max / pas) * pas;
+  const X = i => g + (L - g - d) * i / n, Y = t => haut + (H - haut - bas) * (1 - t / top), px = Math.ceil(n / 8);
+  let t = '';
+  for (let y = 0; y <= top; y += pas) t += `<path d="M${g} ${Y(y)}H${L - d}" stroke="#2b7480"/><text x="${g - 6}" y="${Y(y) + 5}" text-anchor="end">${y}</text>`;
+  for (let i = px; i <= n; i += px) t += `<text x="${X(i)}" y="${H - 4}" text-anchor="middle">${i}</text>`;
+  t += `<text x="0" y="${H - 4}">Donne</text>`;
+  if (v.mode === 'score') t += `<path d="M${g} ${Y(v.score)}H${L - d}" stroke="#ff8467" stroke-width="2" stroke-dasharray="5 5"/>`;
+  const rang = s => s === suivie ? 2 : s === v.moi ? 1 : 0, ordre = v.joueurs.map((_, s) => s).sort((a, b) => rang(a) - rang(b));
+  for (const s of ordre) {
+    const c = s === v.moi ? '#ffd34d' : s === suivie ? '#f7fcfb' : '#6fb0b5', op = suivie !== null && !rang(s) ? .5 : 1;
+    t += `<path d="${tot.map((l, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(l[s]).toFixed(1)).join('')}" stroke="${c}" stroke-width="${rang(s) ? 3 : 2}" opacity="${op}"/><circle cx="${X(n)}" cy="${Y(tot[n][s])}" r="4" fill="${c}" stroke="#084b56" stroke-width="2"/>`;
+  }
+  /* Noms au bout des courbes, écartés pour ne pas se chevaucher. */
+  const ec = 17, noms = v.joueurs.map((j, s) => ({ s, y: Y(tot[n][s]) })).sort((a, b) => a.y - b.y || a.s - b.s);
+  noms.forEach((e, i) => { e.p = Math.max(e.y, i ? noms[i - 1].p + ec : haut); });
+  for (let i = noms.length - 1, lim = H - 14; i >= 0; i--, lim = noms[i + 1].p - ec) noms[i].p = Math.min(noms[i].p, lim);
+  const place = Math.floor((d - 20) / 7.2);
+  for (const { s, y, p } of noms) { const nom = s === v.moi ? 'Toi' : v.joueurs[s].nom; t += `<path d="M${X(n) + 6} ${y}L${L - d + 15} ${p}" stroke="#4f9da2"/><text x="${L - d + 19}" y="${p + 5}" class="${rang(s) ? 'fort' : ''}">${esc(nom.length > place ? nom.slice(0, place - 1) + '…' : nom)}</text>`; }
+  $('courbes').setAttribute('viewBox', `0 0 ${L} ${H}`); $('courbes').style.height = H + 'px'; $('courbes').innerHTML = t;
+  $('courbes').setAttribute('aria-label', 'Évolution des totaux. ' + v.joueurs.map((j, s) => j.nom + ' : ' + h.map(l => l[s]).join(', ')).join('. '));
+  $('cDetail').textContent = suivie === null ? 'Plus la courbe est basse, mieux c\'est. Touche une courbe ou un nom pour le détail.' + (v.mode === 'score' ? ' Les pointillés marquent le score à atteindre.' : '') : '';
+  trace = { L, d, n, X, Y, tot, noms };
+}
+function pointer(ev) {
+  if (!trace) return;
+  const b = $('courbes').getBoundingClientRect(), x = ev.clientX - b.left, y = ev.clientY - b.top, { L, d, n, X, Y, tot, noms } = trace;
+  const nom = x > L - d + 10, i = nom ? n : Math.max(1, Math.min(n, Math.round((x - X(0)) / (X(1) - X(0)))));
+  /* Courbes confondues : un nouveau toucher passe au joueur suivant. */
+  const dist = s => nom ? Math.abs(noms.find(e => e.s === s).p - y) : Math.abs(Y(tot[i][s]) - y), min = Math.min(...tot[0].map((_, s) => dist(s))), egaux = tot[0].map((_, s) => s).filter(s => dist(s) - min < .5);
+  const s = egaux[(egaux.indexOf(suivie) + 1) % egaux.length];
+  suivie = s; courbes();
+  $('courbes').insertAdjacentHTML('beforeend', `<circle cx="${X(i)}" cy="${Y(tot[i][s])}" r="6" fill="${s === aff.moi ? '#ffd34d' : '#f7fcfb'}" stroke="#084b56" stroke-width="2"/>`);
+  $('cDetail').textContent = (s === aff.moi ? 'Toi' : aff.joueurs[s].nom) + ', donne ' + i + ' : ' + tot[i][s] + ' points au total (+' + (tot[i][s] - tot[i - 1][s]) + ').';
+}
+$('courbes').addEventListener('click', pointer);
+addEventListener('resize', () => { if ($('scores').open) courbes(); });
 function menu() {
   $('mCode').textContent = DEPART.essai ? 'd\'essai' : vue.code;
   $('mInfo').textContent = 'Ordinateur : niveau ' + vue.niveau + '. Partie ' + (vue.mode === 'donnes' ? 'en ' : '') + fin() + '.';
@@ -777,6 +889,7 @@ document.addEventListener('click', async ev => {
   else if (b.id === 'bRamasser') envoyer({ t: 'r', ids: sel.ids });
   else if (b.id === 'bRetourner') envoyer({ t: 'c', p: sel.ids[0] });
   else if (b.id === 'bScores' || b.id === 'bResultat') scores();
+  else if (d.onglet) { onglet = d.onglet; suivie = null; courbes(); }
   else if (b.id === 'bMenu') menu();
   else if (b.id === 'bSuite') { $('scores').close(); agir('suite', { donne: aff.donne }); }
   else if (b.id === 'bRevanche') { $('scores').close(); agir('revanche'); }
