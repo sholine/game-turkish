@@ -79,11 +79,14 @@ a.bouton{display:grid;place-items:center;min-height:46px;border-radius:10px;back
 .trois.moi .carte{position:absolute;left:0;top:0;--w:52px}.trois.moi .dessus{left:5px;top:5px}
 #adv.serre .carte{--w:22px}#adv.serre .jr{padding:3px 6px 4px;gap:3px}#adv.serre .nom{font-size:15px}#adv.serre .nom span{font-size:14px}
 #gauche{display:contents}
-#tapis{flex:1;min-height:78px;container-type:size;position:relative;display:grid;align-content:center;justify-items:center;gap:6px}
-#pli{display:flex;justify-content:center;align-items:center;height:calc(var(--wp)*1.5);--wp:clamp(34px,calc((100cqh - 38px)/1.56),112px)}
-#pli .carte{--w:var(--wp);margin-left:calc(var(--w)*-.72);transform:rotate(var(--a,0deg));box-shadow:0 1px 3px #0006}
-#pli .carte:first-child{margin-left:0}#pli .carte.neuf{margin-left:calc(var(--w)*-.42)}#pli .carte.neuf.un{margin-left:calc(var(--w)*-.6)}#pli .carte:first-child{margin-left:0!important}
-#pli .carte.vieux{filter:brightness(.82)}
+#tapis{flex:1;min-height:78px;container-type:size;position:relative;display:grid;align-content:center;justify-items:center;gap:11px}
+#pli{display:flex;justify-content:center;align-items:center;height:calc(var(--wp)*1.5);--wp:clamp(34px,min(calc((100cqh - 44px)/1.56),calc(100cqw/3.4)),112px)}
+#pli .pc{position:relative;flex:none;width:var(--wp);margin-left:calc(max(var(--wp)*var(--pas),var(--mini,25px)) - var(--wp));transition:margin-left .22s ease-in}
+#pli .pc:first-child{margin-left:0}
+#pli .carte{--w:var(--wp);transform:rotate(var(--a,0deg));box-shadow:0 1px 3px #0006}
+#pli .vieux .carte{filter:brightness(.82)}
+#pli.serre .colle{margin-left:calc(var(--wp)*-1)}
+#pli .nb{position:absolute;left:1px;bottom:-9px;min-width:23px;height:23px;border-radius:12px;padding:0 5px;background:var(--cobalt);border:2px solid var(--email);font-weight:800;font-size:15px;line-height:19px;text-align:center}
 #pli p{max-width:16em;text-align:center}
 .arrive{animation:arrive .32s ease-out backwards}@keyframes arrive{from{transform:translate(var(--dx,0),var(--dy,0)) scale(.6);opacity:.3}}
 #pli.part{transition:transform .38s ease-in,opacity .38s ease-in;transform:translate(var(--dx),var(--dy)) scale(.3);opacity:.2}
@@ -340,13 +343,13 @@ async function rejouer(av, ap, e) {
   vers(e.s);
   if (e.t === 'j' || e.src === 'c') {
     pli(av.pli.concat(p), true);
-    if (!e.bal && !rate) return attendre(380);
+    if (!e.bal && !rate) return regrouper();
     if (e.bal) { $('cri').hidden = false; await attendre(950); $('cri').hidden = true; $('pli').className = 'balaye'; await attendre(430); $('pli').className = ''; return pli([]); }
     await attendre(1200);
     pli(av.pli);
   }
   $('pli').className = 'part'; await attendre(400); $('pli').className = '';
-  pli([p], true); await attendre(380);
+  pli([p], true); await regrouper();
 }
 
 /* ---------- Phrases ---------- */
@@ -373,11 +376,27 @@ function carte(id, cl, style) {
   const tete = v > 10 && !/mini/.test(cl || '');
   return `<span class="carte ${c === 1 || c === 2 ? 'r' : ''} ${v === 10 ? 'dix' : ''} ${tete ? 'tete' : ''} ${cl || ''}" ${style ? `style="${style}"` : ''} role="img" aria-label="${lire(id)}">${tete ? `<svg class="fig"><use href="#f${v}"/></svg>` : ''}<i>${VAL(v)}</i>${R.estSept(id) ? '<svg class="tour"><use href="#tour"/></svg>' : ''}<svg class="en"><use href="#c${c}"/></svg></span>`;
 }
+/* Au repos, les cartes de même valeur qui se suivent sont regroupées avec leur nombre, quel que soit le joueur.
+   Avec anim, le dernier coup reste étalé devant les groupes ; regrouper() le resserre ensuite. */
+function paquets(ids) {
+  const g = [];
+  for (const id of ids) { const d = g[g.length - 1]; if (d && R.valeur(d[0]) === R.valeur(id)) d.push(id); else g.push([id]); }
+  return g;
+}
 function pli(plis, anim) {
-  const der = plis[plis.length - 1], avant = plis.slice(0, -1).flatMap(p => p.ids).slice(-4);
+  const der = plis[plis.length - 1];
+  $('pli').className = '';
   if (!der) { $('pli').innerHTML = aff && aff.phase === 'jeu' ? '<p class="doux">Tapis vide</p>' : ''; return; }
-  const a = id => `--a:${(id * 37 % 15) - 7}deg`;
-  $('pli').innerHTML = avant.map(id => carte(id, 'vieux', a(id))).join('') + der.ids.slice(0, 6).map((id, i) => carte(id, 'neuf ' + (i ? '' : 'un ') + (anim ? 'arrive' : ''), a(id))).join('');
+  const av = paquets(plis.slice(0, anim ? -1 : undefined).flatMap(p => p.ids)).slice(anim ? -5 : -6), neuf = anim ? der.ids : [];
+  const pc = (ids, cl, pas) => { const id = ids[ids.length - 1]; return `<span class="pc ${cl}" style="--pas:${pas};${pas === .35 ? '' : '--mini:0px;'}--a:${(id * 37 % 15) - 7}deg">${carte(id, /neuf/.test(cl) ? 'arrive' : '')}${ids.length > 1 ? `<span class="nb" aria-label="${ids.length} cartes">${ids.length}</span>` : ''}</span>`; };
+  const suite = av.length && neuf.length && R.valeur(av[av.length - 1][0]) === R.valeur(neuf[0]);
+  const pas = Math.min(.55, (3.3 - 1 - .35 * av.length) / Math.max(1, neuf.length - 1));
+  $('pli').innerHTML = av.map((g, i) => pc(g, i < av.length - 1 || anim && !suite ? 'vieux' : '', .35)).join('') + neuf.map((id, i) => pc([id], 'neuf ' + (i || suite ? 'colle' : ''), i ? pas : .35)).join('');
+}
+async function regrouper() {
+  await attendre(380);
+  if (!document.querySelector('#pli .colle')) return;
+  await attendre(480); $('pli').className = 'serre'; await attendre(230);
 }
 function montrer() {
   const ecran = !vue ? (ident ? '' : 'accueil') : vue.phase === 'salon' ? 'salon' : 'jeu';
