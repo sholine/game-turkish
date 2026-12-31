@@ -1,0 +1,18 @@
+services:
+  turkish:
+    build: .
+    image: turkish
+    container_name: turkish
+    restart: unless-stopped
+    ports:
+      # Accessible seulement depuis le NAS : le reverse proxy fait le lien avec Internet.
+      - "127.0.0.1:8097:3000"
+    volumes:
+      - donnees:/donnees
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  donnees:

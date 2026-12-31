@@ -100,6 +100,7 @@ Détails déduits des règles ci-dessus, à corriger si besoin :
 
 - Les couleurs sont tirées une fois, au début de la partie, et affichées à tous.
 - La carte qui relance après un ramassage est choisie avant de prendre le pli : elle ne peut pas en venir.
+- Un 10 ne peut pas relancer après un ramassage : il se joue directement et balaie le pli.
 - Un joueur bloqué avant d'avoir joué sa première carte relance avec une carte de sa main, pas une visible.
 - Un joueur qui n'a plus que des cachées doit en retourner une.
 - Trois 7 de carreau joués ensemble inversent le sens une fois (nombre impair).

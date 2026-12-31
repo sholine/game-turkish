@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Turkish</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0a5f6b">
+<style>
+@font-face{font-family:Rakkas;src:url(/polices/rakkas.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Alegreya Sans";font-weight:500;src:url(/polices/alegreya-500.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Alegreya Sans";font-weight:800;src:url(/polices/alegreya-800.woff2) format("woff2");font-display:swap}
+/* Couleurs des carreaux d'Iznik : turquoise, cobalt, émail blanc, rouge tomate */
+:root{color-scheme:dark;--turquoise:#0a5f6b;--cobalt:#16306f;--creux:#084b56;--email:#f7fcfb;--encre:#13204b;--tomate:#d23c1c;--pale:#bfe5e3;
+--carreau:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23f7fcfb'/%3E%3Cg fill='%2316306f'%3E%3Cpath id='a' d='M20 20C13 15 13 7 20 1c7 6 7 14 0 19z'/%3E%3Cpath d='M20 20c5-7 13-7 19 0-6 7-14 7-19 0zM20 20c7 5 7 13 0 19-7-6-7-14 0-19zM20 20c-5 7-13 7-19 0 6-7 14-7 19 0z'/%3E%3C/g%3E%3Cg fill='%230f94a0'%3E%3Cpath d='M0 0h9a9 9 0 0 1-9 9zM40 0v9a9 9 0 0 1-9-9zM0 40v-9a9 9 0 0 1 9 9zM40 40h-9a9 9 0 0 1 9-9z'/%3E%3C/g%3E%3Cg fill='%23d23c1c'%3E%3Ccircle cx='20' cy='20' r='3.4'/%3E%3Ccircle cx='20' cy='9' r='2.2'/%3E%3Ccircle cx='20' cy='31' r='2.2'/%3E%3Ccircle cx='9' cy='20' r='2.2'/%3E%3Ccircle cx='31' cy='20' r='2.2'/%3E%3C/g%3E%3C/svg%3E")}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:var(--turquoise);color:var(--email);font:500 18px/1.3 "Alegreya Sans",system-ui,sans-serif;font-variant-numeric:lining-nums;overscroll-behavior:none}
+h1,h2,.titre{font-family:Rakkas,Georgia,serif;font-weight:400;line-height:1;margin:0}
+h2{font-size:30px}p{margin:0}b{font-weight:800}
+button,input{font:inherit;color:inherit}
+button{min-height:46px;border:0;border-radius:10px;padding:8px 16px;background:var(--cobalt);font-weight:800;cursor:pointer;touch-action:manipulation}
+button.fort{background:var(--tomate);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+button.pris{background:var(--email);color:var(--encre)}
+:focus-visible{outline:3px solid #ffd34d;outline-offset:2px}
+input{width:100%;min-height:48px;border-radius:10px;border:2px solid #5fb3b6;background:var(--creux);padding:8px 14px}
+input::placeholder{color:#9fcfce}
+label,.lib{display:block;margin-bottom:6px}
+[hidden]{display:none!important}
+.doux{color:var(--pale)}
+.pile-v{display:grid;gap:10px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* ---------- Cartes ---------- */
+.carte{--w:52px;position:relative;display:block;flex:none;width:var(--w);height:calc(var(--w)*1.46);min-height:0;padding:0;border-radius:calc(var(--w)*.12);background:var(--email);color:var(--encre);border:1px solid #9db7bd;font-weight:400;overflow:hidden}
+.carte i{position:absolute;left:8%;top:5%;font:400 calc(var(--w)*.62)/.9 Rakkas,Georgia,serif;letter-spacing:-.02em}
+.carte svg{position:absolute;right:7%;bottom:5%;width:44%;height:34%;fill:currentColor}
+.carte.r{color:#c22e12}
+.carte.dix{background:var(--cobalt);color:var(--email);border-color:#8fb0e8}
+.carte.dix.r svg{color:#ff8467}
+.carte .tour{left:8%;right:auto;bottom:7%;width:34%;height:26%;color:var(--cobalt)}
+.dos{background:var(--carreau) center/calc(var(--w)*.5);border:calc(var(--w)*.05) solid var(--email);box-shadow:0 0 0 1px #7fa3ab}
+.trou{background:none;border:1.5px dashed #4f9da2}
+
+/* ---------- Accueil et salon ---------- */
+.col{max-width:460px;min-height:100%;margin:0 auto;padding:0 18px 28px;display:grid;gap:20px;align-content:start}
+.hero{margin:0 -18px;background:var(--carreau) center/72px;padding:26px 18px 0;display:grid;justify-items:center;overflow:hidden}
+.hero h1{font-size:86px;color:var(--email);background:var(--cobalt);padding:12px 30px 4px;border-radius:14px;border:4px solid var(--email)}
+.eventail{display:flex;margin-top:14px;height:118px}
+.eventail .carte{--w:88px;margin:0 -14px;transform-origin:50% 160%;transform:rotate(var(--a));box-shadow:0 2px 0 #13204b55}
+.accroche{font-size:21px;text-align:center}
+#code{font-size:76px;letter-spacing:.06em;text-align:center;padding-top:8px}
+a.bouton{display:grid;place-items:center;min-height:46px;border-radius:10px;background:var(--cobalt);color:inherit;font-weight:800;text-decoration:none;text-align:center;padding:8px}
+.pas{display:grid;grid-template-columns:1fr 50px 58px 50px;align-items:center;gap:6px}
+.pas b{text-align:center;font-size:23px}.pas button{padding:0;font-size:24px}
+#sieges{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+#sieges li{padding:7px 14px;border-radius:8px;background:var(--email);color:var(--encre);font-weight:800}
+#sieges li.auto{background:none;color:var(--pale);border:1.5px dashed #5fb3b6;font-weight:500}
+
+/* ---------- Table ---------- */
+#jeu{height:100%;height:100dvh;max-width:600px;margin:0 auto;display:flex;flex-direction:column;gap:7px;padding:max(6px,env(safe-area-inset-top)) 10px max(8px,env(safe-area-inset-bottom));--cm:64px}
+#barre{display:flex;align-items:center;gap:8px;min-height:36px}
+#barre p{flex:1}#barre button{min-height:36px;padding:2px 14px;background:var(--creux)}
+#barre p{display:flex;align-items:center;gap:10px;white-space:nowrap}#couleurs{display:flex;align-items:center;gap:2px;color:var(--pale);font-size:15px}#couleurs svg{flex:none;width:14px;height:14px;fill:currentColor;margin-left:3px}
+#adv{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:6px}
+.jr{background:var(--creux);border-radius:8px;padding:5px 7px 6px;border:2px solid transparent;display:grid;gap:4px;align-content:start}
+.jr .nom{display:flex;gap:5px;align-items:baseline;line-height:1.1;font-size:17px}
+.jr .nom b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.jr .nom span{font-size:15px;color:var(--pale);white-space:nowrap}
+.actif{border-color:#ffd34d;background:#063c46}
+.trois{display:flex;gap:4px}
+.trois .carte{--w:27px}
+.trois.moi{gap:7px}.trois.moi .place{--w:52px;position:relative;width:calc(var(--w) + 5px);height:calc(var(--w)*1.46 + 5px)}
+.trois.moi .carte{position:absolute;left:0;top:0;--w:52px}.trois.moi .dessus{left:5px;top:5px}
+#adv.serre .carte{--w:22px}#adv.serre .jr{padding:3px 6px 4px;gap:3px}#adv.serre .nom{font-size:15px}#adv.serre .nom span{font-size:14px}
+#gauche{display:contents}
+#tapis{flex:1;min-height:78px;container-type:size;position:relative;display:grid;align-content:center;justify-items:center;gap:6px}
+#pli{display:flex;justify-content:center;align-items:center;height:calc(var(--wp)*1.5);--wp:clamp(34px,calc((100cqh - 38px)/1.56),112px)}
+#pli .carte{--w:var(--wp);margin-left:calc(var(--w)*-.72);transform:rotate(var(--a,0deg));box-shadow:0 1px 3px #0006}
+#pli .carte:first-child{margin-left:0}#pli .carte.neuf{margin-left:calc(var(--w)*-.42)}#pli .carte.neuf.un{margin-left:calc(var(--w)*-.6)}#pli .carte:first-child{margin-left:0!important}
+#pli .carte.vieux{filter:brightness(.82)}
+#pli p{max-width:16em;text-align:center}
+.arrive{animation:arrive .32s ease-out backwards}@keyframes arrive{from{transform:translate(var(--dx,0),var(--dy,0)) scale(.6);opacity:.3}}
+#pli.part{transition:transform .38s ease-in,opacity .38s ease-in;transform:translate(var(--dx),var(--dy)) scale(.3);opacity:.2}
+#pli.balaye{transition:transform .42s ease-in,opacity .42s ease-in;transform:translateX(115vw) rotate(50deg);opacity:.4}
+#cri{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:3}
+#cri b{font:400 54px/1 Rakkas,Georgia,serif;background:var(--tomate);color:#fff;padding:12px 20px 5px;border-radius:12px;transform:rotate(-5deg);animation:cri .25s ease-out}@keyframes cri{from{transform:rotate(6deg) scale(.4)}}
+#suivi{display:flex;gap:8px;align-items:center;min-height:23px;text-align:center;line-height:1.15}
+#sens{display:flex;align-items:center;gap:5px;white-space:nowrap}
+#etat{min-height:46px;display:flex;align-items:center;font-size:20px;line-height:1.15}
+#etat.toi{font-weight:800}
+#milieu{display:flex;gap:12px;align-items:stretch}
+#actions{flex:1;display:grid;gap:6px;align-content:end}
+#actions button{line-height:1.1;min-height:40px;padding:5px 8px}
+.nbre{display:grid;grid-template-columns:44px 1fr 44px;gap:5px}.nbre button{padding:0!important;font-size:22px}
+#main{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,var(--cm)));justify-content:center;gap:8px 5px;padding-top:8px;min-height:102px;align-content:end}
+.gr{position:relative;background:none;padding:0;min-height:0;border-radius:8px;transition:transform .12s}
+.gr .carte{--w:min(var(--cm),calc((min(100vw,600px) - 20px - (var(--cols) - 1)*5px)/var(--cols)));width:100%;height:calc(var(--w)*1.46)}
+.gr.multi .carte{box-shadow:3px -3px 0 -1px var(--email),3px -3px 0 0 #7fa3ab}
+.gr .nb{position:absolute;right:-3px;top:-8px;min-width:23px;height:23px;border-radius:12px;padding:0 5px;background:var(--cobalt);border:2px solid var(--email);font-size:15px;line-height:19px;text-align:center;z-index:1}
+.non{filter:brightness(.66)}
+.choix{transform:translateY(-7px);outline:4px solid #ffd34d;outline-offset:0;filter:none}
+.place.choix{border-radius:8px}
+
+/* ---------- Fenêtres ---------- */
+dialog{border:0;border-radius:14px;background:var(--creux);color:var(--email);max-width:460px;width:calc(100% - 28px);max-height:88%;overflow:auto;padding:22px 20px}
+dialog::backdrop{background:#031f25b8}
+dialog ul{padding-left:20px;margin:12px 0;display:grid;gap:8px}
+table{border-collapse:collapse;width:100%;margin:14px 0}th{font-weight:500;color:var(--pale);text-align:right;padding:4px 0}
+th:first-child,td:first-child{text-align:left}td{text-align:right;padding:7px 0;border-top:1px solid #2f7f87;font-size:20px}tr.moi td{font-weight:800}
+#toast{position:fixed;left:16px;right:16px;bottom:210px;margin:auto;width:fit-content;max-width:400px;background:var(--email);color:var(--encre);padding:11px 16px;border-radius:10px;text-align:center;font-weight:800;z-index:9;box-shadow:0 4px 20px #0008}
+@media (hover:hover){button:not(:disabled):hover,a.bouton:hover{filter:brightness(1.12)}}
+
+@media (min-width:600px) and (min-height:760px){
+  #jeu{max-width:820px;--cm:88px;gap:12px;padding-inline:20px}.gr .carte{--w:min(var(--cm),calc((min(100vw,820px) - 40px - (var(--cols) - 1)*5px)/var(--cols)))}
+  .trois .carte{--w:44px}#adv.serre .carte{--w:32px}.trois.moi .place,.trois.moi .carte{--w:76px}
+  .jr .nom,#adv.serre .nom{font-size:20px}.jr .nom span{font-size:18px}#etat{font-size:25px}#actions button{min-height:50px}
+}
+/* Écran couché : adversaires et pli à gauche, mon jeu à droite */
+@media (orientation:landscape) and (min-width:640px){
+  #jeu{max-width:1300px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(290px,1fr);grid-template-rows:auto 1fr auto auto;column-gap:24px}
+  #barre{grid-area:1/1/2/3}#gauche{grid-area:2/1/5/2;display:flex;flex-direction:column;gap:8px;min-height:0}#etat{grid-area:2/2;align-self:end}#milieu{grid-area:3/2}#main{grid-area:4/2}
+  .gr .carte{--w:min(var(--cm),calc((min(100vw,1300px)*.42 - (var(--cols) - 1)*5px)/var(--cols)))}
+  #accueil,#salon{max-width:940px;grid-template-columns:1fr 1fr;column-gap:36px}.hero,#invite{grid-column:1;grid-row:1/20}
+  .hero{min-height:100vh;align-content:center;margin:0 0 -28px -18px}.accroche{margin-top:20px}#invite{align-self:start}#salon{padding-top:24px}
+}
+@media (orientation:landscape) and (max-height:480px){
+  #jeu{--cm:46px;gap:5px 20px}.trois.moi .place,.trois.moi .carte{--w:40px}#etat{min-height:36px;font-size:18px}#barre,#barre button{min-height:30px}#main{min-height:74px}#adv .carte{--w:20px}#adv .jr{padding:2px 6px 3px;gap:2px}#adv{grid-template-columns:repeat(var(--large),minmax(0,1fr))}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="c0" viewBox="0 0 24 24"><path d="M12 1C9 6 2 10 2 15a5 5 0 0 0 8.600 3.400L9 23h6l-1.600-4.600A5 5 0 0 0 22 15c0-5-7-9-10-14z"/></symbol>
+  <symbol id="c1" viewBox="0 0 24 24"><path d="M12 22C8 17 1.500 13 1.500 7.500A5.500 5.500 0 0 1 12 5a5.500 5.500 0 0 1 10.500 2.500C22.500 13 16 17 12 22z"/></symbol>
+  <symbol id="c2" viewBox="0 0 24 24"><path d="M12 1l8.500 11L12 23 3.500 12z"/></symbol>
+  <symbol id="c3" viewBox="0 0 24 24"><path d="M12 1.500a5 5 0 0 0-4.300 7.600A5 5 0 1 0 10.700 17L9 23h6l-1.700-6a5 5 0 1 0 3-7.900A5 5 0 0 0 12 1.500z"/></symbol>
+  <symbol id="tour" viewBox="0 0 24 24"><path d="M3 8h13V3.500L23 10l-7 6.500V12H3zM21 16H9v-3l-6 5 6 5v-3h12z"/></symbol>
+</svg>
+
+<main id="accueil" class="col" hidden>
+  <div class="hero"><h1>Turkish</h1><div class="eventail" id="eventail" aria-hidden="true"></div></div>
+  <p class="accroche">Débarrasse-toi de toutes tes cartes avant les autres.</p>
+  <div><label for="nom">Ton prénom</label><input id="nom" maxlength="14" autocomplete="given-name"></div>
+  <button id="bCreer" class="fort">Créer une partie</button>
+  <div id="zoneRejoindre"><label for="codeSaisi">Rejoindre avec un code</label>
+    <div style="display:grid;grid-template-columns:1fr auto;gap:10px"><input id="codeSaisi" maxlength="4" autocapitalize="characters" autocomplete="off" placeholder="4 lettres"><button id="bRejoindre">Rejoindre</button></div></div>
+  <button data-regles>Règles du jeu</button>
+</main>
+
+<main id="salon" class="col" hidden style="padding-top:20px">
+  <div id="invite"><p style="text-align:center" class="doux">Code de la partie</p><div id="code" class="titre"></div>
+    <div class="duo"><button id="bCopier">Copier le lien</button><a class="bouton" id="lienWa" target="_blank" rel="noopener">Envoyer par WhatsApp</a></div></div>
+  <div><p class="lib" id="libSieges"></p><ul id="sieges"></ul></div>
+  <div id="reglages" class="pile-v">
+    <div class="pas"><span>Nombre de joueurs</span><button data-pas="n" data-d="-1" aria-label="Un joueur de moins">−</button><b id="rN"></b><button data-pas="n" data-d="1" aria-label="Un joueur de plus">+</button></div>
+    <div><p class="lib">La partie s'arrête</p><div class="duo"><button data-r="mode" data-x="donnes">Après des donnes</button><button data-r="mode" data-x="score">À un score</button></div></div>
+    <div class="pas" id="pDonnes"><span>Nombre de donnes</span><button data-pas="donnes" data-d="-1" aria-label="Une donne de moins">−</button><b id="rDonnes"></b><button data-pas="donnes" data-d="1" aria-label="Une donne de plus">+</button></div>
+    <div class="pas" id="pScore"><span>Score à atteindre</span><button data-pas="score" data-d="-50" aria-label="50 points de moins">−</button><b id="rScore"></b><button data-pas="score" data-d="50" aria-label="50 points de plus">+</button></div>
+    <div><p class="lib">Niveau de l'ordinateur</p><div class="duo"><button data-r="niveau" data-x="normal">Normal</button><button data-r="niveau" data-x="difficile">Difficile</button></div></div>
+  </div>
+  <button id="bLancer" class="fort">Lancer la partie</button>
+  <p id="attente" class="doux"></p>
+  <button data-quitter>Quitter</button>
+</main>
+
+<main id="jeu" hidden>
+  <div id="barre"><p id="titreDonne"></p><button id="bScores">Scores</button><button id="bMenu">Menu</button></div>
+  <div id="gauche"><div id="adv"></div>
+  <div id="tapis"><div id="pli"></div><div id="suivi"><span id="sens"></span></div><div id="cri" hidden><b>Balayette !</b></div></div></div>
+  <p id="etat" aria-live="polite"></p>
+  <div id="milieu"><div class="trois moi" id="moi"></div><div id="actions"></div></div>
+  <div id="main"></div>
+</main>
+
+<dialog id="menu"><h2>Partie <span id="mCode"></span></h2><p id="mInfo" class="doux" style="margin-top:8px"></p><div id="mListe" class="pile-v" style="margin:14px 0"></div>
+  <div class="pile-v"><button data-regles>Règles du jeu</button><button data-quitter>Quitter la partie</button><button data-fermer class="fort">Reprendre</button></div></dialog>
+
+<dialog id="regles"><h2>Règles du jeu</h2>
+  <ul>
+    <li><b>Tour de jeu.</b> Pose une valeur égale ou inférieure à la dernière, en un ou plusieurs exemplaires.</li>
+    <li><b>Ordre.</b> Roi, dame, cavalier, valet, 9, 8, 7, 6, 5, 4, 3, 2, as. L'as est la plus faible.</li>
+    <li><b>Tes cartes.</b> Ta main se joue toujours. Tes 3 visibles se jouent après ta première carte, sans les mélanger à la main. Tes 3 cachées se jouent ensuite, une par une, sans les connaître.</li>
+    <li><b>Ramasser.</b> Si rien ne passe, ou si tu préfères, choisis la carte qui relance et prends le pli en main. C'est ensuite au suivant.</li>
+    <li><b>Cachée trop forte.</b> Tu prends le pli et cette carte relance.</li>
+    <li><b>10, la balayette.</b> Il se pose sur tout. Le pli sort du jeu et tu rejoues.</li>
+    <li><b>7 de carreau.</b> Le sens du jeu s'inverse. Deux ensemble s'annulent. Sans effet à 2 joueurs.</li>
+    <li><b>Fin.</b> La donne s'arrête dès qu'un joueur n'a plus de carte.</li>
+    <li><b>Points.</b> 10 : 20 points, ou 5 s'il est encore caché. Figure : 10. Autre carte : 5. Le plus petit total gagne.</li>
+  </ul>
+  <button data-fermer class="fort" style="width:100%">Fermer</button></dialog>
+
+<dialog id="scores"><h2 id="sTitre"></h2><p id="sTexte" style="margin-top:8px"></p><table id="sTable"></table>
+  <div class="pile-v"><button id="bSuite" class="fort">Donne suivante</button><button id="bRevanche" class="fort">Nouvelle partie, mêmes joueurs</button><p id="sAttente" class="doux">Le créateur peut relancer une partie.</p><button data-fermer id="bFermer">Fermer</button><button data-quitter id="bQuitterFin">Quitter</button></div></dialog>
+<div id="toast" role="status" hidden></div>
+
+<script>
+var DEPART = /*DEPART*/{};
+/*REGLES*/
+</script>
+<script>
+{
+const R = Regles, $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const attendre = ms => new Promise(r => setTimeout(r, ms));
+let ident = null, vue = null, aff = null, file = [], anime = false, busy = false, sel = { src: 'm', ids: [] }, bilanVu = '';
+
+/* ---------- Échanges avec le serveur ---------- */
+const appel = (action, d) => DEPART.essai ? Promise.resolve(DEPART.essai.api(action, d || {}))
+  : fetch('/api', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify([action, d || {}]) }).then(r => r.json());
+const garder = x => { ident = x; try { x ? localStorage.setItem('turkish', JSON.stringify(x)) : localStorage.removeItem('turkish'); } catch (e) {} };
+let tToast;
+function dire(t) { const o = document.querySelector('dialog[open]') || document.body; o.append($('toast')); $('toast').textContent = t; $('toast').hidden = false; clearTimeout(tToast); tToast = setTimeout(() => $('toast').hidden = true, 3200); }
+function oublier() { garder(null); vue = aff = null; file = []; montrer(); }
+async function agir(action, d) {
+  if (busy) return null;
+  busy = true; if (vue && !anime) montrer();
+  try {
+    const r = await appel(action, Object.assign({}, ident, d));
+    if (r.err) { dire(r.err); if (r.perdu && ident) oublier(); return null; }
+    if (r.jeton) garder({ code: r.vue.code, jeton: r.jeton });
+    busy = false;
+    if (r.vue) recevoir(r.vue);
+    return r;
+  } catch (e) { dire('Connexion perdue, réessaie.'); return null; }
+  finally { busy = false; if (vue && !anime) montrer(); }
+}
+async function sonder() {
+  let pause = 300;
+  if (ident && !busy && !document.hidden) {
+    const qui = ident;
+    pause = DEPART.essai ? 120 : 50;
+    try {
+      const r = await appel('etat', Object.assign({ v: vue ? vue.v : -1 }, ident));
+      if (qui === ident) {
+        if (r.vue) recevoir(r.vue);
+        else if (r.perdu) { dire(r.err); oublier(); }
+        else if (r.err) pause = 4000;
+      }
+    } catch (e) { pause = 3000; }
+  }
+  setTimeout(sonder, pause);
+}
+
+/* ---------- Animation : une vue du serveur = au plus un coup ---------- */
+function recevoir(v) {
+  if (vue && v.code === vue.code && v.v <= vue.v) return;
+  vue = v; file.push(v);
+  if (!anime) derouler();
+}
+async function derouler() {
+  anime = true;
+  try {
+    while (file.length) {
+      const v = file.shift(), e = v.evt;
+      if (aff && aff.code === v.code && e && v.donne === aff.donne && aff.phase === 'jeu' && e.k === (aff.k || 0) + 1 && file.length < 4) await rejouer(aff, v, e);
+      if (e) v.k = e.k; else v.k = aff && aff.code === v.code ? aff.k : 0;
+      if (e && aff && aff.code !== v.code) v.k = e.k;
+      aff = v; filtrer(); montrer();
+    }
+  } catch (err) { console.error(err); aff = vue; }
+  finally { anime = false; }
+  montrer();
+}
+function vers(s) {
+  const a = $('pli').getBoundingClientRect(), b = (s === vue.moi ? $('main') : $('j' + s) || $('adv')).getBoundingClientRect();
+  $('pli').style.setProperty('--dx', (b.left + b.width / 2 - a.left - a.width / 2) + 'px');
+  $('pli').style.setProperty('--dy', (b.top + b.height / 2 - a.top - a.height / 2) + 'px');
+}
+async function rejouer(av, ap, e) {
+  const p = { s: e.s, ids: e.ids }, rate = e.src === 'c' && e.ram !== undefined;
+  $('actions').innerHTML = '';
+  $('etat').className = ''; $('etat').textContent = phrase(e);
+  if (e.s === ap.moi) { sel.ids = []; tableau(ap); main(e.ram === undefined ? ap : { ...av, main: av.main.filter(x => !e.ids.includes(x)) }); }
+  vers(e.s);
+  if (e.t === 'j' || e.src === 'c') {
+    pli(av.pli.concat(p), true);
+    if (!e.bal && !rate) return attendre(380);
+    if (e.bal) { $('cri').hidden = false; await attendre(950); $('cri').hidden = true; $('pli').className = 'balaye'; await attendre(430); $('pli').className = ''; return pli([]); }
+    await attendre(1200);
+    pli(av.pli);
+  }
+  $('pli').className = 'part'; await attendre(400); $('pli').className = '';
+  pli([p], true); await attendre(380);
+}
+
+/* ---------- Phrases ---------- */
+const NOMS = { 1: 'as', 11: 'valet', 12: 'cavalier', 13: 'dame', 14: 'roi' };
+const MOTS = [, , 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix'];
+const nomV = v => NOMS[v] || String(v);
+const compte = ids => { const v = R.valeur(ids[0]), n = ids.length; return n === 1 ? (v === 13 ? 'une ' : 'un ') + nomV(v) : (MOTS[n] || n) + ' ' + (v > 10 ? nomV(v) + 's' : nomV(v)); };
+const cartes = n => n + (n > 1 ? ' cartes' : ' carte');
+const de = nom => (/^[aeiouàâéèêëîïôùh]/i.test(nom) ? 'd\'' : 'de ') + nom;
+function phrase(e) {
+  const toi = e.s === vue.moi, q = toi ? 'Tu ' : vue.joueurs[e.s].nom + ' ', x = (a, b) => toi ? a : b, inv = e.inv ? ' Le sens change.' : '';
+  if (e.fin) return q + x('n\'as', 'n\'a') + ' plus de carte !';
+  if (e.src === 'c') return q + x('retournes ', 'retourne ') + compte(e.ids) + (e.ram !== undefined ? ' : trop fort. ' + cartes(e.ram) + ' à ramasser.' : '.') + inv;
+  if (e.ram !== undefined) return q + x('ramasses ', 'ramasse ') + cartes(e.ram) + ' et ' + x('relances', 'relance') + ' avec ' + compte(e.ids) + '.' + inv;
+  return q + x('joues ', 'joue ') + compte(e.ids) + '.' + inv;
+}
+
+/* ---------- Dessin ---------- */
+const VAL = v => ({ 1: 'As', 11: 'V', 12: 'C', 13: 'D', 14: 'R' })[v] || v;
+const lire = id => nomV(R.valeur(id)) + ' de ' + ['pique', 'cœur', 'carreau', 'trèfle'][R.couleur(id)];
+function carte(id, cl, style) {
+  const v = R.valeur(id), c = R.couleur(id);
+  return `<span class="carte ${c === 1 || c === 2 ? 'r' : ''} ${v === 10 ? 'dix' : ''} ${cl || ''}" ${style ? `style="${style}"` : ''} role="img" aria-label="${lire(id)}"><i>${VAL(v)}</i>${R.estSept(id) ? '<svg class="tour"><use href="#tour"/></svg>' : ''}<svg><use href="#c${c}"/></svg></span>`;
+}
+function pli(plis, anim) {
+  const der = plis[plis.length - 1], avant = plis.slice(0, -1).flatMap(p => p.ids).slice(-4);
+  if (!der) { $('pli').innerHTML = aff && aff.phase === 'jeu' ? '<p class="doux">Tapis vide</p>' : ''; return; }
+  const a = id => `--a:${(id * 37 % 15) - 7}deg`;
+  $('pli').innerHTML = avant.map(id => carte(id, 'vieux', a(id))).join('') + der.ids.slice(0, 6).map((id, i) => carte(id, 'neuf ' + (i ? '' : 'un ') + (anim ? 'arrive' : ''), a(id))).join('');
+}
+function montrer() {
+  const ecran = !vue ? (ident ? '' : 'accueil') : vue.phase === 'salon' ? 'salon' : 'jeu';
+  ['accueil', 'salon', 'jeu'].forEach(e => $(e).hidden = e !== ecran);
+  if (ecran !== 'jeu') ['menu', 'scores'].forEach(d => $(d).open && $(d).close());
+  if (ecran === 'salon') return salon();
+  if (ecran !== 'jeu' || !aff || !aff.joueurs[0].vis.length) return;
+  const n = aff.n;
+  $('titreDonne').innerHTML = 'Donne ' + aff.donne + (aff.mode === 'donnes' ? '/' + aff.donnes : '') + '<span id="couleurs" role="img" aria-label="Couleurs en jeu">' +
+    [0, 1, 2, 3].map(c => [c, aff.couleurs.filter(x => x % 4 === c).length]).filter(x => x[1]).map(([c, k]) => `<svg><use href="#c${c}"/></svg>${k > 1 ? k : ''}`).join('') + '</span>';
+  adversaires(); tableau(aff); main(aff);
+  if (anime) return;
+  pli(aff.pli); suivi(); actions();
+  const cle = aff.code + aff.donne + aff.phase;
+  if ((aff.phase === 'bilan' || aff.phase === 'fin') && bilanVu !== cle) { bilanVu = cle; setTimeout(() => { if (aff && aff.phase !== 'jeu' && !$('scores').open) scores(); }, 900); }
+  if (aff.phase === 'jeu' && $('scores').open && $('scores').dataset.fin) $('scores').close();
+}
+function adversaires() {
+  const n = aff.n, k = n - 1, cols = k === 4 ? 2 : Math.min(3, k), ordre = Array.from({ length: k }, (_, i) => (aff.moi + 1 + i) % n);
+  $('adv').style.setProperty('--cols', cols); $('adv').style.setProperty('--large', Math.min(k, 3)); $('adv').className = k > 5 ? 'serre' : '';
+  $('adv').innerHTML = ordre.map(s => {
+    const j = aff.joueurs[s];
+    return `<div class="jr ${aff.phase === 'jeu' && aff.tour === s ? 'actif' : ''}" id="j${s}"><div class="nom"><b>${esc(j.nom)}</b><span aria-label="${cartes(j.cartes)} en main">${j.cartes} en main</span></div><div class="trois">` +
+      [0, 1, 2].map(i => j.vis[i] !== null ? carte(j.vis[i]) : j.cach[i] ? '<span class="carte dos" role="img" aria-label="carte cachée"></span>' : '<span class="carte trou"></span>').join('') + '</div></div>';
+  }).join('');
+}
+const monTour = () => aff && !anime && !busy && aff.phase === 'jeu' && aff.tour === aff.moi;
+const visFinies = v => v.joueurs[v.moi].vis.every(x => x === null);
+function tableau(v) {
+  const j = v.joueurs[v.moi], tour = monTour();
+  $('moi').innerHTML = [0, 1, 2].map(i => {
+    const id = j.vis[i], pris = id !== null ? sel.src === 'v' && sel.ids.includes(id) : sel.src === 'c' && sel.ids[0] === i;
+    if (id === null && !j.cach[i]) return '<span class="place"><span class="carte trou"></span></span>';
+    const non = tour && (id !== null ? !v.deb || !R.passe(v, R.valeur(id)) : !visFinies(v));
+    return `<button class="place gr ${pris ? 'choix' : non ? 'non' : ''}" data-place="${i}" aria-pressed="${pris}" ${id === null ? 'aria-label="Carte cachée"' : ''}>${j.cach[i] ? '<span class="carte dos"></span>' : ''}${id !== null ? carte(id, 'dessus') : ''}</button>`;
+  }).join('');
+}
+/* La main est regroupée par valeur ; le 7 de carreau reste à part, car il change le sens. */
+function groupes(ids) {
+  const g = new Map();
+  for (const id of ids.slice().sort((a, b) => ordre(b) - ordre(a) || a - b)) { const k = R.valeur(id) + (R.estSept(id) ? 'k' : ''); if (!g.has(k)) g.set(k, []); g.get(k).push(id); }
+  return [...g.entries()];
+}
+const ordre = id => (R.valeur(id) === 10 ? 20 : R.valeur(id)) + (R.estSept(id) ? .5 : 0);
+function main(v) {
+  const g = groupes(v.main), k = g.length, tour = monTour();
+  $('main').style.setProperty('--cols', k > 8 ? Math.ceil(k / 2) : Math.max(k, 1));
+  $('main').innerHTML = g.map(([cle, ids]) => {
+    const pris = sel.src === 'm' ? ids.filter(x => sel.ids.includes(x)).length : 0, non = tour && !R.passe(v, R.valeur(ids[0]));
+    return `<button class="gr ${pris ? 'choix' : non ? 'non' : ''} ${ids.length > 1 ? 'multi' : ''}" data-groupe="${cle}" aria-pressed="${!!pris}" aria-label="${esc(compte(ids))}${cle.endsWith('k') ? ' de carreau' : ''}">${carte(ids[0])}${ids.length > 1 ? `<span class="nb">${pris && pris < ids.length ? pris + '/' : ''}${ids.length}</span>` : ''}</button>`;
+  }).join('');
+}
+function suivi() {
+  if (aff.phase !== 'jeu') { $('sens').textContent = ''; return; }
+  const nb = aff.pli.reduce((t, p) => t + p.ids.length, 0), s = (aff.tour + aff.sens + aff.n) % aff.n;
+  $('sens').innerHTML = (nb ? cartes(nb) + ' au pli' : '') + (aff.n > 2 ? (nb ? ', ' : '') + 'ensuite ' + (s === aff.moi ? 'toi' : esc(aff.joueurs[s].nom)) + ` <span aria-label="${aff.sens > 0 ? 'sens horaire' : 'sens inverse'}" style="font-size:22px;line-height:.8">${aff.sens > 0 ? '↻' : '↺'}</span>` : '');
+}
+/* Oublie les cartes choisies qui ne sont plus là. */
+function filtrer() {
+  if (!aff.main) return;
+  const j = aff.joueurs[aff.moi];
+  if (sel.src === 'c' ? !(aff.phase === 'jeu' && j.vis.length && visFinies(aff) && j.cach[sel.ids[0]]) : !sel.ids.every(x => (sel.src === 'm' ? aff.main : j.vis).includes(x))) sel.ids = [];
+}
+const memes = () => (sel.src === 'm' ? aff.main : aff.joueurs[aff.moi].vis.filter(x => x !== null)).filter(x => R.valeur(x) === R.valeur(sel.ids[0]));
+function actions() {
+  let t = '', b = '';
+  const toi = monTour(), h = R.haut(aff), v = sel.ids.length && sel.src !== 'c' ? R.valeur(sel.ids[0]) : 0, dessous = aff.joueurs[aff.moi];
+  if (aff.phase !== 'jeu') { t = 'Donne terminée.'; b = '<button class="fort" id="bResultat">Voir les scores</button>'; }
+  else if (!toi) t = (aff.evt ? phrase(aff.evt) + ' ' : '') + (busy ? '' : 'Au tour ' + de(aff.joueurs[aff.tour].nom) + '.');
+  else {
+    const src = aff.main.concat(aff.deb ? dessous.vis.filter(x => x !== null) : []), peut = src.some(x => R.passe(aff, R.valeur(x))), cach = visFinies(aff) && dessous.cach.some(x => x);
+    const quoi = !h ? 'À toi de lancer : joue ce que tu veux.' : h === 14 ? 'À toi : tout passe.' : h === 1 ? 'À toi : un as ou un 10.' : 'À toi : ' + nomV(h) + ' ou moins, ou un 10.';
+    t = peut ? quoi : cach ? (src.length ? 'Rien ne passe : retourne une cachée ou ramasse.' : 'À toi : retourne une carte cachée.') : 'Rien ne passe : choisis la carte qui relance, puis ramasse.';
+    if (sel.src === 'c' && sel.ids.length) b = '<button class="fort" id="bRetourner">Retourner</button>';
+    else if (v) {
+      const m = memes().length, ok = R.passe(aff, v), n = compte(sel.ids);
+      if (sel.src === 'v' && !aff.deb) t = 'Tes visibles se jouent après ta première carte.';
+      else {
+        if (m > 1) b += `<div class="nbre"><button data-nb="-1" aria-label="Une carte de moins" ${sel.ids.length < 2 ? 'disabled' : ''}>−</button><span style="align-self:center;text-align:center">${sel.ids.length}/${m}</span><button data-nb="1" aria-label="Une carte de plus" ${sel.ids.length === m ? 'disabled' : ''}>+</button></div>`;
+        if (h && v !== 10) b += `<button id="bRamasser" class="${ok ? '' : 'fort'}">Ramasser${ok ? '' : ' et relancer avec ' + n}</button>`;
+        if (ok) b += `<button id="bJouer" class="fort">Jouer ${n}</button>`;
+      }
+    }
+  }
+  $('etat').className = toi ? 'toi' : ''; $('etat').textContent = t; $('actions').innerHTML = b;
+}
+
+/* ---------- Choix des cartes (possible aussi en attendant son tour) ---------- */
+function basculer(src, ids) {
+  if (anime && aff.phase !== 'jeu') return;
+  if (sel.src === src && sel.ids.length && ids.every(x => sel.ids.includes(x))) sel.ids = sel.ids.filter(x => !ids.includes(x));
+  else if (sel.src === src && src !== 'c' && sel.ids.length && R.valeur(sel.ids[0]) === R.valeur(ids[0])) sel.ids = [...new Set(sel.ids.concat(ids))];
+  else sel = { src, ids };
+  tableau(aff); main(aff); if (!anime) actions();
+}
+function toucherPlace(i) {
+  const j = aff.joueurs[aff.moi];
+  if (j.vis[i] !== null) return basculer('v', [j.vis[i]]);
+  if (!visFinies(aff)) return dire('Joue d\'abord tes trois cartes visibles.');
+  basculer('c', [i]);
+}
+async function envoyer(m) { if (await agir('jouer', { m })) sel.ids = []; }
+
+/* ---------- Salon et scores ---------- */
+function salon() {
+  const h = vue.joueurs.length, lien = location.origin + '/' + vue.code;
+  $('invite').hidden = !!DEPART.essai; $('code').textContent = vue.code;
+  $('lienWa').href = 'https:/' + '/wa.me/?text=' + encodeURIComponent('On joue au Turkish ! Code ' + vue.code + ' : ' + lien);
+  $('libSieges').textContent = vue.n > h ? 'Joueurs. L\'ordinateur prend les places libres.' : 'Joueurs';
+  $('sieges').innerHTML = vue.joueurs.map((j, s) => `<li>${esc(j.nom)}${s === vue.moi ? ' (toi)' : ''}</li>`).join('') + (vue.n > h ? `<li class="auto">${vue.n - h} ${vue.n - h > 1 ? 'places libres' : 'place libre'}</li>` : '');
+  $('reglages').hidden = $('bLancer').hidden = !vue.hote; $('attente').hidden = vue.hote;
+  $('attente').textContent = vue.n + ' joueurs, ' + fin() + ', ordinateur au niveau ' + vue.niveau + '. Le créateur de la partie va la lancer.';
+  $('rN').textContent = vue.n; $('rDonnes').textContent = vue.donnes; $('rScore').textContent = vue.score;
+  $('pDonnes').hidden = vue.mode !== 'donnes'; $('pScore').hidden = vue.mode !== 'score';
+  document.querySelectorAll('[data-r]').forEach(b => { const o = vue[b.dataset.r] === b.dataset.x; b.classList.toggle('pris', o); b.setAttribute('aria-pressed', o); });
+  const lim = { n: [Math.max(2, h), 10], donnes: [1, 50], score: [50, 2000] };
+  document.querySelectorAll('[data-pas]').forEach(b => { const x = vue[b.dataset.pas] + +b.dataset.d, l = lim[b.dataset.pas]; b.disabled = x < l[0] || x > l[1]; });
+}
+const fin = () => vue.mode === 'donnes' ? vue.donnes + (vue.donnes > 1 ? ' donnes' : ' donne') : 'jusqu\'à ' + vue.score + ' points';
+function scores() {
+  const v = aff, f = v.phase === 'fin', b = v.phase === 'bilan', min = Math.min(...v.joueurs.map(j => j.total)), g = v.joueurs.map((j, s) => s).filter(s => v.joueurs[s].total === min);
+  const nom = s => s === v.moi ? 'toi' : v.joueurs[s].nom, liste = g.map(nom).join(' et ');
+  $('scores').dataset.fin = f || b ? '1' : '';
+  $('sTitre').textContent = f ? (g.length > 1 ? 'Victoire partagée' : g[0] === v.moi ? 'Tu gagnes la partie !' : liste + ' gagne la partie') : b ? (v.gagnant === v.moi ? 'Tu finis en premier !' : v.joueurs[v.gagnant].nom + ' finit en premier') : 'Scores';
+  $('sTexte').textContent = f && g.length > 1 ? 'Égalité entre ' + liste + '.' : f ? 'Le plus petit total l\'emporte.' : b ? 'Donne ' + v.donne + (v.mode === 'donnes' ? ' sur ' + v.donnes : ', jusqu\'à ' + v.score + ' points') : 'Totaux avant cette donne.';
+  $('sTable').innerHTML = `<tr><th>Joueur</th>${v.points ? '<th>Cette donne</th>' : ''}<th>Total</th></tr>` + v.joueurs.map((j, s) => ({ j, s })).sort((x, y) => x.j.total - y.j.total).map(({ j, s }) => `<tr class="${s === v.moi ? 'moi' : ''}"><td>${esc(j.nom)}</td>${v.points ? `<td>${v.points[s] ? '+' + v.points[s] : 0}</td>` : ''}<td>${j.total}</td></tr>`).join('');
+  $('bSuite').hidden = !b; $('bRevanche').hidden = !f || !v.hote; $('sAttente').hidden = !f || v.hote; $('bQuitterFin').hidden = !f; $('bFermer').textContent = f || b ? 'Voir la table' : 'Fermer';
+  if (!$('scores').open) $('scores').showModal();
+}
+function menu() {
+  $('mCode').textContent = DEPART.essai ? 'd\'essai' : vue.code;
+  $('mInfo').textContent = 'Ordinateur : niveau ' + vue.niveau + '. Partie ' + (vue.mode === 'donnes' ? 'en ' : '') + fin() + '.';
+  $('mListe').innerHTML = vue.joueurs.map((j, s) => s === vue.moi || j.bot ? '' : `<button data-bot="${s}">Remplacer ${esc(j.nom)} par l'ordinateur</button>`).join('');
+  $('menu').showModal();
+}
+
+/* ---------- Boutons ---------- */
+const leNom = () => { const n = $('nom').value.trim(); if (!n) { dire('Indique ton prénom.'); $('nom').focus(); } else try { localStorage.setItem('turkishNom', n); } catch (e) {} return n; };
+const rejoindre = () => { const nom = leNom(), code = $('codeSaisi').value.trim().toUpperCase(); if (nom) agir('rejoindre', { nom, code }); };
+$('codeSaisi').addEventListener('keydown', ev => { if (ev.key === 'Enter') rejoindre(); });
+document.addEventListener('click', async ev => {
+  const b = ev.target.closest('button'); if (!b || b.disabled) return;
+  const d = b.dataset;
+  if (b.id === 'bCreer') { const nom = leNom(); if (nom) agir('creer', { nom }); }
+  else if (b.id === 'bRejoindre') rejoindre();
+  else if (d.pas) agir('reglage', { [d.pas]: vue[d.pas] + +d.d });
+  else if (d.r) agir('reglage', { [d.r]: d.x });
+  else if (b.id === 'bLancer') agir('lancer');
+  else if (b.id === 'bCopier') { try { await navigator.clipboard.writeText(location.origin + '/' + vue.code); dire('Lien copié.'); } catch (e) { dire('Copie refusée par le téléphone : dicte le code ' + vue.code + '.'); } }
+  else if (d.groupe) { const g = groupes(aff.main).find(x => x[0] === d.groupe); if (g) basculer('m', g[1]); }
+  else if (d.place) toucherPlace(+d.place);
+  else if (d.nb) { if (d.nb < 0) sel.ids = sel.ids.slice(0, -1); else sel.ids = sel.ids.concat(memes().filter(x => !sel.ids.includes(x)).sort((x, y) => R.estSept(x) - R.estSept(y))[0]); tableau(aff); main(aff); actions(); }
+  else if (b.id === 'bJouer') envoyer({ t: 'j', ids: sel.ids });
+  else if (b.id === 'bRamasser') envoyer({ t: 'r', ids: sel.ids });
+  else if (b.id === 'bRetourner') envoyer({ t: 'c', p: sel.ids[0] });
+  else if (b.id === 'bScores' || b.id === 'bResultat') scores();
+  else if (b.id === 'bMenu') menu();
+  else if (b.id === 'bSuite') { $('scores').close(); agir('suite', { donne: aff.donne }); }
+  else if (b.id === 'bRevanche') { $('scores').close(); agir('revanche'); }
+  else if (d.bot) { $('menu').close(); agir('bot', { s: +d.bot }); }
+  else if ('regles' in d) $('regles').showModal();
+  else if ('fermer' in d) b.closest('dialog').close();
+  else if ('quitter' in d) {
+    if (d.sur !== '1') { d.sur = '1'; const t = b.textContent; b.textContent = 'Confirmer : quitter'; setTimeout(() => { d.sur = ''; b.textContent = t; }, 3000); return; }
+    if (await agir('quitter')) oublier();
+  }
+});
+
+/* ---------- Démarrage ---------- */
+$('eventail').innerHTML = [[13, -21], [23, -7], [34, 7], [42, 21]].map(([id, a]) => carte(id, '', `--a:${a}deg`)).join('');
+try { $('nom').value = localStorage.getItem('turkishNom') || ''; ident = DEPART.essai ? null : JSON.parse(localStorage.getItem('turkish')); } catch (e) {}
+if (DEPART.code) { $('codeSaisi').value = DEPART.code; if (ident && ident.code !== DEPART.code) ident = null; }
+if (DEPART.essai) { $('zoneRejoindre').hidden = true; if (!$('nom').value) $('nom').value = 'Moi'; }
+montrer(); sonder();
+}
+</script>
+</body>
+</html>
